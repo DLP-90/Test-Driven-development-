@@ -54,10 +54,29 @@ I also believe functional programming can improve readability because it tends t
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
+A super fun and educational exercise. I tried to solve all the tests by myself before checking the solutions, and in many cases I was actually able to solve them or at least come very close.
+
+However, the tests in point 11 were quite challenging, and without the actual solutions, I probably would not have been able to solve some of them on my own.
+
+I learned a lot, both about how to write tests and about how to structure them properly. The goal when writing tests should be to test one specific behaviour at a time and to structure tests according to Arrange, Act and Assert. Tests should also be easy to read and understand.
+
+I also learned how fixtures and parametrization can make testing more efficient by reducing repetitive code. Fixtures allow us to reuse common setup code, while parametrization makes it possible to test several scenarios using the same test function.
+
+However, I realised that these techniques should be used with consideration. Sometimes combining several test scenarios makes the code shorter, but it can also make individual tests harder to understand. Readability should always be a priority.
+
 
 ### An open question
 
+How should I approach constructing tests in order to identify as many potential bugs as possible?
+
 ### What I think now
+I think that in order to construct relevant tests, one must first have a good understanding of what the program is actually supposed to do and how it is constructed.
+
+I have struggled a little with this since I am not used to object-oriented programming in Python. However, as my skills continue to develop, it becomes easier to understand how programs are structured, which in turn makes it easier to spot irregularities directly in the code.
+
+I definitely see the benefits of testing, but I also see the danger of relying solely on tests. Not all bugs are necessarily caught by tests, as this exercise clearly demonstrated when it comes to code coverage. Even 100% coverage does not guarantee that all possible bugs have been identified. Some behaviours are difficult to identify without testing very specific conditions.
+
+In other words, even when a program appears to be bug-free, there might still be hidden issues hiding beneath the surface. This is something we should always keep in mind during the testing phase to avoid problems further down the line.
 
 ## 4 TDD
 

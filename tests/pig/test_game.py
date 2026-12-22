@@ -1,0 +1,198 @@
+"""Tests for pig.game."""
+
+import pytest
+
+from pig.game import PigGame
+
+# Tests for pig game--------------------------------------------------------------------------------
+# 1. Test that players actually take turns playing.                                     [X]
+# 2. Test that the die can be rolled as many times as the player wants.                 [X]
+# 3. Test that each roll is added to the turn total.                                    [X]
+# 4. Test that "1" actually loses the turn total and ends the turn.                     [X]
+# 5. Test that holding adds the turn total to the player's score and ends the turn.     [X]
+# 6. Test that the game ends when one player reaches the goal score.                    [X]
+# --------------------------------------------------------------------------------------------------
+
+
+class FakeDie:
+    """A stand-in for dice.Die whose rolls are given in advance."""
+
+    def __init__(self, *values: int) -> None:
+        self.values = list(values)
+
+    def roll(self) -> int:
+        return self.values.pop(0)
+
+
+@pytest.fixture
+def game():
+    """A two-player game with a low goal, so that a few rolls can win it."""
+    return PigGame(["Ada", "Bo"], goal=20)
+
+
+def test_the_first_player_starts(game):
+    assert game.player == "Ada"
+
+
+# Tests from exercise point 5-----------------------------------------------------------------------
+def test_the_scores_start_at_zero(game):
+    assert game.scores == {"Ada": 0, "Bo": 0}
+
+
+def test_a_new_game_is_not_over(game):
+    assert not game.is_over()
+
+
+def test_the_goal_is_100_when_none_is_given():
+    game = PigGame(["Ada", "Bo"])
+
+    assert game.goal == 100
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+# Test from exercise point 6 replaced according to point 8------------------------------------------
+@pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+    game.die = FakeDie(value)
+
+    game.roll()
+
+    assert game.turn_total == value
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+# Tests from exercise point 7, first replaced according to point 8----------------------------------
+@pytest.mark.parametrize(
+    ("rolls", "turn_total"),
+    [
+        ([4], 4),
+        ([5, 3], 8),
+        ([6, 6, 6], 18),
+        ([2, 2, 2, 2, 2, 2], 12),
+    ],
+)
+def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
+    game.die = FakeDie(*rolls)
+
+    for _ in rolls:
+        game.roll()
+
+    assert game.turn_total == turn_total
+
+
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
+    game.die = FakeDie(5, 1)
+
+    game.roll()
+    game.roll()
+
+    assert game.scores["Ada"] == 0
+    assert game.player == "Bo"
+
+
+def test_a_hold_adds_the_turn_total_to_the_score(game):
+    game.die = FakeDie(4, 3)
+    game.roll()
+    game.roll()
+
+    game.hold()
+
+    assert game.scores["Ada"] == 7
+
+
+def test_a_hold_without_any_roll_passes_the_turn(game):
+    game.hold()
+
+    assert game.scores["Ada"] == 0
+    assert game.player == "Bo"
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+# Test according to point 9-------------------------------------------------------------------------
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_the_turn_goes_round_to_the_first_player_again(count):
+    players = [f"Player {n}" for n in range(1, count + 1)]
+    game = PigGame(players)
+
+    for _ in range(count):
+        game.hold()
+
+    assert game.player == "Player 1"
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+# Test according to point 10------------------------------------------------------------------------
+def test_pig_needs_at_least_two_players():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame(["Ada"])
+
+
+# --------------------------------------------------------------------------------------------------
+
+
+# Tests according to point 11-----------------------------------------------------------------------
+def test_pig_needs_at_least_two_players_also_with_none():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame([])
+
+
+def test_the_players_need_different_names():
+    with pytest.raises(ValueError, match="different names"):
+        PigGame(["Ada", "Ada"])
+
+
+def test_the_goal_must_be_at_least_1():
+    with pytest.raises(ValueError, match="at least 1"):
+        PigGame(["Ada", "Bo"], goal=0)
+
+
+def test_a_goal_of_1_is_allowed():
+    game = PigGame(["Ada", "Bo"], goal=1)
+
+    assert game.goal == 1
+
+
+def test_no_roll_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.roll()
+
+
+def test_no_hold_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.hold()
+
+
+# --------------------------------------------------------------------------------------------------
+
+# Test according to point 13------------------------------------------------------------------------
+
+
+def test_a_score_exacly_at_the_goal_wins(game):
+    game.die = FakeDie(6, 6, 4, 4)
+    for _ in range(4):
+        game.roll()
+
+    game.hold()
+
+    assert game.winner == "Ada"
+
+
+# --------------------------------------------------------------------------------------------------
