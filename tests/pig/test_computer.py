@@ -54,7 +54,6 @@ def test_hold_at_20_rolls_when_the_turn_total_is_19_and_holds_at_25(game):
 
 
 # 4.
-@pytest.mark.xfail(strict=True, reason="HoldAt does not decide yet")
 def test_the_limit_is_20_by_default(game):
     strategy = HoldAt()
 
