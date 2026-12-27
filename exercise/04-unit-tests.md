@@ -87,7 +87,7 @@ Git Bash:
 winpty uv run python              # the interpreter
 winpty uv run python -m pig_cli    # the game
 ```
-
+Aa
 Or use the terminal in VS Code.
 
 </details>
