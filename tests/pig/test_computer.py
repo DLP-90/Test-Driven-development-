@@ -78,7 +78,7 @@ def test_holds_when_it_would_win_the_game(game):
 
 
 # 7.
-def test_rolls_when_holding_is_one_short_of_winning_score_95_turn_total_4(game):
+def test_rolls_when_holding_is_one_short_of_winning(game):
     strategy = HoldAt(20)
     game.scores[game.player] = 95
     game.turn_total = 4
