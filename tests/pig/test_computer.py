@@ -69,7 +69,6 @@ def test_the_limit_can_be_chosen_hold_at_10_holds_at_10(game):
 
 
 # 6.
-@pytest.mark.xfail(strict=True, reason="HoldAt does not check if holding wins the game yet")
 def test_holds_below_the_limit_when_holding_wins_the_game_score_95_turn_total_5_goal_100(game):
     strategy = HoldAt(20)
     game.scores[game.player] = 95
