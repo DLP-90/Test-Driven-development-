@@ -83,7 +83,6 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
 
 
 # 9.
-@pytest.mark.xfail(strict=True, reason="play_turn does not stop when the die rolls a 1 yet")
 def test_stops_on_a_1_dice_5_1_give_a_score_of_0_and_it_is_bos_turn(game, fake_die):
     game.die = fake_die(5, 1)
 

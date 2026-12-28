@@ -17,5 +17,7 @@ def play_turn(game, strategy):
     """Play a turn by rolling until the strategy decides to hold."""
     while strategy.wants_to_roll(game):
         game.roll()
+        if game.turn_total == 0:
+            return
 
     game.hold()
