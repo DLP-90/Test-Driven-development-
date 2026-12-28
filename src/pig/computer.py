@@ -2,6 +2,8 @@
 
 
 class HoldAt:
+    """A strategy that rolls until a specified turn total is reached."""
+
     def __init__(self, limit=20):
         self.limit = limit
 
