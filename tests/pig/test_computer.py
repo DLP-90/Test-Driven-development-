@@ -12,7 +12,7 @@
 # [X] 8.  rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
 # [X] 9.  stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 # [X] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
-# [ ] 11. can win the game: score 95, a 6, and Ada has won
+# [X] 11. can win the game: score 95, a 6, and Ada has won
 # [ ] 12. two computer players play a whole game to the end
 
 import pytest
@@ -99,3 +99,14 @@ def test_returns_the_values_it_rolled(game, fake_die):
     result = play_turn(game, HoldAt(20))
 
     assert result == [6, 6, 6, 4]
+
+
+# 11.
+def test_can_win_the_game(game, fake_die):
+    game.scores["Ada"] = 95
+    game.die = fake_die(6)
+
+    play_turn(game, HoldAt(20))
+
+    assert game.scores["Ada"] == 101
+    assert game.winner == "Ada"
