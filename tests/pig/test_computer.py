@@ -83,7 +83,7 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
 
 
 # 9.
-def test_stops_on_a_1_dice_5_1_give_a_score_of_0_and_it_is_bos_turn(game, fake_die):
+def test_one_ends_turn_with_zero_point_added(game, fake_die):
     game.die = fake_die(5, 1)
 
     play_turn(game, HoldAt(20))
