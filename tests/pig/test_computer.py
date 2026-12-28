@@ -27,19 +27,13 @@ def game():
     return PigGame(["Ada", "Bo"])
 
 
-# 1.
-def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
+# 1. & 2.
+@pytest.mark.parametrize("turn_total, expected", [(0, True), (20, False)])
+def test_hold_at_20_decides_based_on_limit(game, turn_total, expected):
     strategy = HoldAt(20)
+    game.turn_total = turn_total
 
-    assert strategy.wants_to_roll(game)
-
-
-# 2.
-def test_hold_at_20_holds_when_the_turn_total_is_20(game):
-    strategy = HoldAt(20)
-    game.turn_total = 20
-
-    assert not strategy.wants_to_roll(game)
+    assert strategy.wants_to_roll(game) is expected
 
 
 # 3.
@@ -84,3 +78,6 @@ def test_rolls_when_holding_is_one_short_of_winning(game):
     game.turn_total = 4
 
     assert strategy.wants_to_roll(game)
+
+
+# 8.
