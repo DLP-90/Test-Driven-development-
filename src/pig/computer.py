@@ -15,9 +15,13 @@ class HoldAt:
 
 def play_turn(game, strategy):
     """Play a turn by rolling until the strategy decides to hold."""
+    rolls = []
+
     while strategy.wants_to_roll(game):
-        game.roll()
+        value = game.roll()
+        rolls.append(value)
         if game.turn_total == 0:
-            return
+            return rolls
 
     game.hold()
+    return rolls
