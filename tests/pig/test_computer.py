@@ -10,7 +10,7 @@
 # [X] 6.  holds below the limit when holding wins the game: score 95, turn total 5, goal 100
 # [X] 7.  rolls when holding is one short of winning: score 95, turn total 4
 # [X] 8.  rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
-# [ ] 9.  stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
+# [X] 9.  stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 # [ ] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 # [ ] 11. can win the game: score 95, a 6, and Ada has won
 # [ ] 12. two computer players play a whole game to the end
@@ -79,4 +79,15 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     play_turn(game, HoldAt(20))
 
     assert game.scores["Ada"] == 22
+    assert game.player == "Bo"
+
+
+# 9.
+@pytest.mark.xfail(strict=True, reason="play_turn does not stop when the die rolls a 1 yet")
+def test_stops_on_a_1_dice_5_1_give_a_score_of_0_and_it_is_bos_turn(game, fake_die):
+    game.die = fake_die(5, 1)
+
+    play_turn(game, HoldAt(20))
+
+    assert game.scores["Ada"] == 0
     assert game.player == "Bo"
