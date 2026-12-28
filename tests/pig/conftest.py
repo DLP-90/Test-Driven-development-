@@ -3,7 +3,14 @@
 import pytest
 
 
-class FakeDie: ...  # moved here from test_game.py, unchanged
+class FakeDie:
+    """A stand-in for dice.Die whose rolls are given in advance."""
+
+    def __init__(self, *values: int) -> None:
+        self.values = list(values)
+
+    def roll(self) -> int:
+        return self.values.pop(0)
 
 
 @pytest.fixture

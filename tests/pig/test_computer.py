@@ -73,7 +73,6 @@ def test_decides_to_roll_based_on_whether_holding_wins(game, turn_total, expecte
 
 
 # 8.
-@pytest.mark.xfail(strict=True, reason="play_turn does not play yet")
 def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     game.die = fake_die(6, 6, 6, 4)
 
