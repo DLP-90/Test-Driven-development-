@@ -83,10 +83,34 @@ In other words, even when a program appears to be bug-free, there might still be
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
+After completing this exercise, I have a better understanding of what TDD is and how it works in practice. It is definitely a different way of programming compared to what I am used to.
+
+One of the biggest challenges was working with an existing codebase. In the previous exercise, we were also given an existing implementation of the Pig game, but the main focus was writing tests for functionality that was already there. This time, I also had to add new functionality to make the tests pass. This meant that I first had to understand the existing code and then figure out how my new code should fit into it.
+
+I am not sure if TDD is something I will use in the future, but I can definitely see its benefits. I particularly liked how organised the process was and how it encouraged me to focus on one thing at a time. Writing the tests first also gave me a clear idea of what the code needed to accomplish.
+
+However, I am not completely convinced that this method always leads to the best possible code. Just because the code passes the tests does not necessarily mean that it is the best solution.
+
+Another thing I found interesting was the commit process. Committing after each Red, Green and Refactor step resulted in a very detailed history. On one hand, this makes it easier to follow the development process and see exactly what changed at each stage. On the other hand, having 30 commits from one developer and another 30 from someone else could make the history unnecessarily time-consuming to go through.
+
+If I were to use TDD in my everyday work, I would probably follow the same Red, Green and Refactor steps but make fewer commits by grouping some of the smaller changes together.
+
+I am also a big fan of docstrings, type hints and comments in general. One should never underestimate the importance of readability, since good documentation can make even complicated code much easier to understand.
 
 ### An open question
+Is it more advantageous to commit after every small change during TDD, or is it better to group several related changes into fewer commits?
 
 ### What I think now
+I think TDD is an interesting approach that I might use in the future. I particularly like the Red, Green and Refactor process and would definitely keep following those steps. However, I would most likely not commit after every small step, but instead group related changes into fewer commits. I think this would make the commit history easier to follow and less time-consuming to review, especially when several developers are working on the same project.
+
+### Which Strategy is best?
+
+At the end of the exercise, I was asked to investigate which strategy worked best for the computer player. I experimented with multiple limits, both above and below 20 and 25, and found that 25 performed better than all the other limits I tested.
+
+To investigate this further, I ran 100 tournaments with 1,000 games each, comparing limits 20 and 25. In these tests, 25 won every time.
+
+My conclusion is that a limit of 25 was the better strategy in my experiments, especially when playing a larger number of games. However, the outcome could be quite different when playing fewer games due to randomness, so that does not necessarily mean 25 will always be the better choice.
+
 
 ## 5 Code that is hard to test
 
